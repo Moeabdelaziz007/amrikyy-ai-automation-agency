@@ -4,8 +4,8 @@ Cost-benefit analysis for optimal solution selection
 Inspired by Quantum Annealing principles
 """
 
-from typing import Dict, List, Optional, Tuple
 import logging
+from typing import Dict, List, Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
@@ -23,8 +23,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["database_admin", "infrastructure_team"],
             "remediation_details": {
                 "function": "restart_database_service",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "OPTIMIZE_SLOW_QUERIES",
@@ -37,8 +37,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["database_admin", "development_team"],
             "remediation_details": {
                 "function": "optimize_database_queries",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "THROTTLE_NON_ESSENTIAL_TRAFFIC",
@@ -51,8 +51,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team"],
             "remediation_details": {
                 "function": "throttle_non_essential_traffic",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "ENABLE_DB_CONNECTION_POOLING",
@@ -65,11 +65,10 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["database_admin"],
             "remediation_details": {
                 "function": "enable_database_connection_pooling",
-                "parameters": {}
-            }
-        }
+                "parameters": {},
+            },
+        },
     ],
-    
     "network_issue": [
         {
             "action": "INCREASE_CDN_CACHE_TTL",
@@ -82,8 +81,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team"],
             "remediation_details": {
                 "function": "increase_cdn_cache_ttl",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "REROUTE_TRAFFIC_GEO",
@@ -96,8 +95,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team", "network_team"],
             "remediation_details": {
                 "function": "reroute_traffic_geo",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "ENABLE_TRAFFIC_COMPRESSION",
@@ -110,8 +109,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team"],
             "remediation_details": {
                 "function": "enable_traffic_compression",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "IMPLEMENT_CIRCUIT_BREAKER",
@@ -124,11 +123,10 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["development_team"],
             "remediation_details": {
                 "function": "implement_circuit_breaker",
-                "parameters": {}
-            }
-        }
+                "parameters": {},
+            },
+        },
     ],
-    
     "memory_leak": [
         {
             "action": "RESTART_APPLICATION_SERVERS",
@@ -141,8 +139,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team"],
             "remediation_details": {
                 "function": "restart_application_servers",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "ENABLE_GARBAGE_COLLECTION_TUNING",
@@ -155,8 +153,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["development_team", "devops_team"],
             "remediation_details": {
                 "function": "enable_garbage_collection_tuning",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "IMPLEMENT_MEMORY_MONITORING",
@@ -169,11 +167,10 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team", "monitoring_team"],
             "remediation_details": {
                 "function": "implement_memory_monitoring",
-                "parameters": {}
-            }
-        }
+                "parameters": {},
+            },
+        },
     ],
-    
     "high_traffic": [
         {
             "action": "AUTO_SCALE_HORIZONTAL",
@@ -186,8 +183,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team", "infrastructure_team"],
             "remediation_details": {
                 "function": "auto_scale_horizontal",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "IMPLEMENT_RATE_LIMITING",
@@ -200,8 +197,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["development_team"],
             "remediation_details": {
                 "function": "implement_rate_limiting",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "ENABLE_LOAD_BALANCING",
@@ -214,11 +211,10 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team"],
             "remediation_details": {
                 "function": "enable_load_balancing",
-                "parameters": {}
-            }
-        }
+                "parameters": {},
+            },
+        },
     ],
-    
     "cache_miss": [
         {
             "action": "INCREASE_CACHE_SIZE",
@@ -231,8 +227,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team"],
             "remediation_details": {
                 "function": "increase_cache_size",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "OPTIMIZE_CACHE_STRATEGY",
@@ -245,8 +241,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["development_team"],
             "remediation_details": {
                 "function": "optimize_cache_strategy",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "ENABLE_CACHE_WARMING",
@@ -259,11 +255,10 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["development_team"],
             "remediation_details": {
                 "function": "enable_cache_warming",
-                "parameters": {}
-            }
-        }
+                "parameters": {},
+            },
+        },
     ],
-    
     "application_bug": [
         {
             "action": "ROLLBACK_RECENT_DEPLOYMENT",
@@ -276,8 +271,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team"],
             "remediation_details": {
                 "function": "rollback_recent_deployment",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "ENABLE_CIRCUIT_BREAKER",
@@ -290,8 +285,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["development_team"],
             "remediation_details": {
                 "function": "enable_circuit_breaker_app",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "IMPLEMENT_GRACEFUL_DEGRADATION",
@@ -304,11 +299,10 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["development_team"],
             "remediation_details": {
                 "function": "implement_graceful_degradation",
-                "parameters": {}
-            }
-        }
+                "parameters": {},
+            },
+        },
     ],
-    
     "resource_exhaustion": [
         {
             "action": "SCALE_UP_INFRASTRUCTURE",
@@ -321,8 +315,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["infrastructure_team"],
             "remediation_details": {
                 "function": "scale_up_infrastructure",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "OPTIMIZE_RESOURCE_ALLOCATION",
@@ -335,8 +329,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team", "development_team"],
             "remediation_details": {
                 "function": "optimize_resource_allocation",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "IMPLEMENT_RESOURCE_QUOTAS",
@@ -349,11 +343,10 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team"],
             "remediation_details": {
                 "function": "implement_resource_quotas",
-                "parameters": {}
-            }
-        }
+                "parameters": {},
+            },
+        },
     ],
-    
     "disk_space": [
         {
             "action": "CLEANUP_LOG_FILES",
@@ -366,8 +359,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team"],
             "remediation_details": {
                 "function": "cleanup_log_files",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "INCREASE_DISK_STORAGE",
@@ -380,8 +373,8 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["infrastructure_team"],
             "remediation_details": {
                 "function": "increase_disk_storage",
-                "parameters": {}
-            }
+                "parameters": {},
+            },
         },
         {
             "action": "IMPLEMENT_LOG_ROTATION",
@@ -394,63 +387,75 @@ SOLUTION_BLUEPRINTS = {
             "dependencies": ["devops_team"],
             "remediation_details": {
                 "function": "implement_log_rotation",
-                "parameters": {}
-            }
-        }
-    ]
+                "parameters": {},
+            },
+        },
+    ],
 }
+
 
 def calculate_utility_score(action: Dict) -> float:
     """
     Calculate utility score for an action using quantum-inspired optimization
-    
+
     Args:
         action: Dictionary containing action details
-        
+
     Returns:
         Utility score (higher is better)
     """
     # Base utility calculation
     base_score = action["performance_gain"] - action["cost"] - action["risk"]
-    
+
     # Quantum annealing-inspired adjustments
     # Factor in implementation time (faster is better)
-    time_factor = max(0, 1 - (action["implementation_time"] / 60))  # Normalize to 1 hour max
-    
+    time_factor = max(
+        0, 1 - (action["implementation_time"] / 60)
+    )  # Normalize to 1 hour max
+
     # Factor in reversibility (higher reversibility reduces risk)
     reversibility_map = {"high": 1.0, "medium": 0.7, "low": 0.4}
     reversibility_factor = reversibility_map.get(action["reversibility"], 0.5)
-    
+
     # Factor in dependencies (fewer dependencies = lower complexity)
     dependency_factor = max(0.5, 1 - (len(action["dependencies"]) * 0.1))
-    
+
     # Calculate final utility score
-    utility_score = base_score * time_factor * reversibility_factor * dependency_factor
-    
+    utility_score = (
+        base_score * time_factor * reversibility_factor * dependency_factor
+    )
+
     return round(utility_score, 2)
+
 
 def find_optimal_solution(root_cause: str) -> Optional[Dict]:
     """
     Find the optimal solution for a given root cause using quantum optimization
-    
+
     Args:
         root_cause: The confirmed root cause
-        
+
     Returns:
         Dictionary containing the optimal solution details or None
     """
     if not root_cause or root_cause not in SOLUTION_BLUEPRINTS:
-        logger.warning(f"No solution blueprint found for root cause: {root_cause}")
+        logger.warning(
+            f"No solution blueprint found for root cause: {root_cause}"
+        )
         return None
-    
+
     possible_actions = SOLUTION_BLUEPRINTS[root_cause]
-    
+
     if not possible_actions:
-        logger.warning(f"No possible actions found for root cause: {root_cause}")
+        logger.warning(
+            f"No possible actions found for root cause: {root_cause}"
+        )
         return None
-    
-    logger.info(f"Analyzing {len(possible_actions)} possible solutions for {root_cause}")
-    
+
+    logger.info(
+        f"Analyzing {len(possible_actions)} possible solutions for {root_cause}"
+    )
+
     # Calculate utility scores for all actions
     scored_actions = []
     for action in possible_actions:
@@ -458,53 +463,57 @@ def find_optimal_solution(root_cause: str) -> Optional[Dict]:
         scored_action = action.copy()
         scored_action["utility_score"] = utility_score
         scored_actions.append(scored_action)
-    
+
     # Sort by utility score (highest first)
     scored_actions.sort(key=lambda x: x["utility_score"], reverse=True)
-    
+
     # Select the optimal solution
     optimal_solution = scored_actions[0]
-    
+
     # Add analysis metadata
     optimal_solution["analysis"] = {
         "total_options_analyzed": len(scored_actions),
         "utility_score_range": {
             "highest": scored_actions[0]["utility_score"],
             "lowest": scored_actions[-1]["utility_score"],
-            "average": sum(a["utility_score"] for a in scored_actions) / len(scored_actions)
+            "average": sum(a["utility_score"] for a in scored_actions)
+            / len(scored_actions),
         },
         "alternatives_considered": [
             {
                 "action": action["action"],
                 "utility_score": action["utility_score"],
                 "performance_gain": action["performance_gain"],
-                "cost": action["cost"]
+                "cost": action["cost"],
             }
             for action in scored_actions[1:3]  # Top 2 alternatives
-        ]
+        ],
     }
-    
-    logger.info(f"Optimal solution selected: {optimal_solution['action']} "
-               f"(utility score: {optimal_solution['utility_score']})")
-    
+
+    logger.info(
+        f"Optimal solution selected: {optimal_solution['action']} "
+        f"(utility score: {optimal_solution['utility_score']})"
+    )
+
     return optimal_solution
+
 
 def get_solution_alternatives(root_cause: str, limit: int = 3) -> List[Dict]:
     """
     Get alternative solutions for a root cause
-    
+
     Args:
         root_cause: The confirmed root cause
         limit: Maximum number of alternatives to return
-        
+
     Returns:
         List of alternative solutions sorted by utility score
     """
     if not root_cause or root_cause not in SOLUTION_BLUEPRINTS:
         return []
-    
+
     possible_actions = SOLUTION_BLUEPRINTS[root_cause]
-    
+
     # Calculate utility scores for all actions
     scored_actions = []
     for action in possible_actions:
@@ -512,7 +521,7 @@ def get_solution_alternatives(root_cause: str, limit: int = 3) -> List[Dict]:
         scored_action = action.copy()
         scored_action["utility_score"] = utility_score
         scored_actions.append(scored_action)
-    
+
     # Sort by utility score and return top alternatives
     scored_actions.sort(key=lambda x: x["utility_score"], reverse=True)
     return scored_actions[:limit]
